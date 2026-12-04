@@ -14,7 +14,7 @@ import numpy as np
 
 from pendulum import DECK, write_script
 
-MASS_RATIOS = {"sj": 9.5388e-4, "em": 0.012150582}
+MASS_RATIOS = {"sj": 9.5388e-4, "em": 0.01215058560962404}
 NAMES = {"sj": ("Sun", "Jupiter"), "em": ("Earth", "Moon")}
 LIMIT = 1.3
 DISPLACEMENT = 1e-6

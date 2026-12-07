@@ -59,6 +59,12 @@ Start Chrome only with the commands above or with `launch()` of `scripts/chrome.
 
 ## Before you hand work over
 
+Verify: `npm run check`
+
+- The deck is `index.html`, and it can be viewed statically with `python3 -m http.server 4327 --bind 127.0.0.1`.
+- Saving from the `?edit` browser editor is tested with `npm run edit`.
+- Look at the deck in light and dark modes, and at phone widths.
+- Changes to the theme and the tooling belong in `talk/` of `beeson-group/tycho`.
 - Run `npm run check` and `npm run pdf`. Hand work over only when `npm run check` passes.
 - Look at the last page of each changed slide in `slides.pdf`. `npm run check` reports words that run off a slide, but not elements that overlap each other.
 - NEVER assume the failure was there before your change.

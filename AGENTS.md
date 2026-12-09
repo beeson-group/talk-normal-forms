@@ -110,14 +110,12 @@ The sections below, and `src/AGENTS.md`, are for changes to the template in bees
 - Never commit PR-only screenshots or assets such as `.github/pr-assets/`, and never upload them anywhere but GitHub.
 - Mark a PR as ready for review only when every check is green and the person you work for agrees.
 - If you think CI itself is broken, say so in the description but DO NOT change CI unless explicitly instructed to do so.
-- Watch CI until everything is green. DO NOT hand over until you have fixed all CI problems, and addressed `pr-agent` code reviews.
+- Watch CI until everything is green. DO NOT hand over until you have fixed all CI problems.
 - Merge a PR only when you are told to by the person you work for.
 <!-- shared:end -->
 
 <!-- shared:begin -->
 ## Reviewing a PR
-
-PR-Agent reviews PRs in the workflow `pr-agent`. A person needs effective write access to start a review. Authorized commands review any PR, one opened by a bot included.
 
 - Treat the hard invariants above as the review criteria, and name the invariant that a finding breaks. A change that breaks one is a finding to fix before the PR is merged, not a suggestion.
 <!-- shared:end -->

@@ -111,13 +111,15 @@
     return node('polygon', { points: `${x},${y} ${bx + nx},${by + ny} ${bx - nx},${by - ny}` }, parent);
   }
 
+  // each axis is a group of its own: a group with both axes has a square bounding box, of which the
+  // corners leave the slide as it turns, and Firefox then renders it through a clip mask at every frame
   function axes(parent, cls) {
-    const g = node('g', { class: cls }, parent);
-    node('line', { x1: -AXIS, y1: 0, x2: AXIS - 0.03, y2: 0 }, g);
-    node('line', { x1: 0, y1: -AXIS, x2: 0, y2: AXIS - 0.03 }, g);
-    head(g, AXIS, 0, 0);
-    head(g, 0, AXIS, Math.PI / 2);
-    return g;
+    return [[1, 0, 0], [0, 1, Math.PI / 2]].map(([ux, uy, a]) => {
+      const g = node('g', { class: cls }, parent);
+      node('line', { x1: -AXIS * ux, y1: -AXIS * uy, x2: (AXIS - 0.03) * ux, y2: (AXIS - 0.03) * uy }, g);
+      head(g, AXIS * ux, AXIS * uy, a);
+      return g;
+    });
   }
 
   const potential = (mu, x, y) => x * x + y * y + (2 * (1 - mu)) / Math.hypot(x + mu, y) + (2 * mu) / Math.hypot(x - 1 + mu, y);
@@ -458,9 +460,9 @@
       this.root.setAttribute('transform', `translate(${this.ox} ${this.oy}) scale(${this.s} ${-this.s})`);
       for (const [name, key] of this.fades) this.g[name].setAttribute('opacity', op[key].toFixed(3));
       const k = 1 / this.zoom;
-      this.inertialAxes.setAttribute('transform', `rotate(${deg(-psi).toFixed(3)}) scale(${k.toFixed(4)})`);
+      for (const axis of this.inertialAxes) axis.setAttribute('transform', `rotate(${deg(-psi).toFixed(3)}) scale(${k.toFixed(4)})`);
       this.line.setAttribute('transform', `rotate(${deg(alpha).toFixed(3)})`);
-      this.rotatingAxes.setAttribute('transform', `rotate(${deg(alpha).toFixed(3)}) scale(${k.toFixed(4)})`);
+      for (const axis of this.rotatingAxes) axis.setAttribute('transform', `rotate(${deg(alpha).toFixed(3)}) scale(${k.toFixed(4)})`);
 
       const m1 = rot(alpha, -mu, 0), m2 = rot(alpha, 1 - mu, 0);
       this.place('m1', ...rot(alpha, -mu - 0.15, 0.1), 1);

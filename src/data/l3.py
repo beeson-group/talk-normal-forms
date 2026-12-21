@@ -5,7 +5,7 @@ branch of its unstable manifold is integrated from the point along the unstable 
 the Sun and Jupiter and for the Earth and the Moon. The stable manifold is the mirror image of the
 unstable one in the :math:`x` axis.
 
-Run it with a Python that has numpy: ``python data/l3.py``.
+Run it with a Python that has numpy: ``python src/data/l3.py``.
 """
 
 import math

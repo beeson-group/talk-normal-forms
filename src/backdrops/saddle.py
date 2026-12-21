@@ -17,7 +17,7 @@ view in which the periodic orbit is seen as a ring, and the unstable manifold :m
 stable manifold :math:`q_1 = 0` as two cylinders that cross at the ring. The clock of the file is in
 seconds of the trace.
 
-Run it with a Python that has numpy: ``python backdrops/saddle.py``.
+Run it with a Python that has numpy: ``python src/backdrops/saddle.py``.
 """
 
 import json

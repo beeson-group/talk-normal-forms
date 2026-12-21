@@ -1,4 +1,4 @@
-// written from figures/cr3bp.tex by npm run tex. change the source, since this file is written again from it
+// written from tikz/cr3bp.tex by npm run tex. change the source, since this file is written again from it
 (window.beesonFigures ??= {})["cr3bp"] = {
   "hash": "6ae18a73c4bda280",
   "width": 567.59,

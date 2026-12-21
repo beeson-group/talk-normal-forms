@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { deckSettled, deckUrl, launch } from '../../theme/scripts/chrome.mjs';
 
-// the turning groups of the diagram of demos/cr3bp-frame/cr3bp-frame.js on the slide shown, each with the largest
+// the turning groups of the diagram of src/demos/cr3bp-frame.js on the slide shown, each with the largest
 // distance of a corner of its bounding box from the point about which it turns, and the distance of
 // this point from the nearest edge of the slide, both in px
 const turning = `(async () => {

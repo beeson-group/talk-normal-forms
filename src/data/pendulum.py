@@ -4,7 +4,7 @@ The pendulum is :math:`H = p^2/2 - \\cos q`. Its normal form up to degree 4 is
 :math:`\\bar H = I - I^2/16`, where :math:`I` is the action of the linear part, and it is reached
 with the generating function :math:`G_4 = q p (5 q^2 + 3 p^2) / 192`.
 
-Run it with a Python that has numpy: ``python data/pendulum.py``.
+Run it with a Python that has numpy: ``python src/data/pendulum.py``.
 """
 
 import json
@@ -14,7 +14,7 @@ from pathlib import Path
 
 import numpy as np
 
-DECK = Path(__file__).resolve().parent.parent / "index.html"
+DECK = Path(__file__).resolve().parents[2] / "index.html"
 AMPLITUDES = [0.5, 1.0, 1.5, 2.0]
 TONES = ["data-1", "data-2", "data-3", "data-4"]
 FRAMES = 161

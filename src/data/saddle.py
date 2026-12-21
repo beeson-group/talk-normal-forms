@@ -5,7 +5,7 @@ three-body problem, in km from :math:`\\mathcal{L}_1`. The saddle plane and the 
 flow each project one to one onto the plane of positions, hence the field of each plane is drawn
 there as arrows. The labels of the plot are typeset by MathJax in the deck and laid over the plot.
 
-Run it with a Python that has numpy: ``python data/saddle.py``.
+Run it with a Python that has numpy: ``python src/data/saddle.py``.
 """
 
 import math

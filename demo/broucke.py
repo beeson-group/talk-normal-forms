@@ -12,7 +12,7 @@ from pytycho._thin import _segment_distance
 
 TYCHO = pathlib.Path(os.environ.get("TYCHO", pathlib.Path(__file__).resolve().parents[2] / "tycho"))
 BROUCKE = TYCHO / "code" / "examples" / "broucke"
-OUTPUT = pathlib.Path(__file__).resolve().parent / "broucke-sample.js"
+OUTPUT = pathlib.Path(__file__).resolve().parent / "../src/backdrops/broucke-sample.js"
 FRAMES = {
     "pulsating": "rotating-pulsating",
     "rotating": "rotating",

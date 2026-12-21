@@ -14,7 +14,7 @@ from pathlib import Path
 
 import numpy as np
 
-DECK = Path(__file__).resolve().parent.parent / "index.html"
+DECK = Path(__file__).resolve().parents[2] / "index.html"
 AMPLITUDES = [0.5, 1.0, 1.5, 2.0]
 TONES = ["data-1", "data-2", "data-3", "data-4"]
 FRAMES = 161

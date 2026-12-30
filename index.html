@@ -1878,31 +1878,29 @@ try {
     <span class="fragment" data-part="out" data-fragment-index="15"></span>
   </div>
   <div class="nf-run">
-    <pre style="font-size: 14px"><code class="hljs nohighlight" data-noescape data-line-numbers="1,3,4|6|7|9,10|11,13|11,13|14,15|14,15|16|16|18,19|20|21|18|23,24,25|24,25" data-fragment-index="1"><span class="hljs-keyword">from</span> <span class="hljs-type">pydylancore</span> <span class="hljs-keyword">import</span> <span class="hljs-type">Body</span>, <span class="hljs-type">enum</span>, <span class="hljs-type">eom</span>, <span class="hljs-type">normal_forms</span>
+    <pre style="font-size: 14px"><code class="hljs nohighlight" data-noescape data-line-numbers="1,3,4|6|7|8|10,12,13|10,12,13|10,14|10,14|10|10|16,17|10|10|16|19,20,22,23|22,23" data-fragment-index="1"><span class="hljs-keyword">from</span> <span class="hljs-type">pydylancore</span> <span class="hljs-keyword">import</span> <span class="hljs-type">Body</span>, <span class="hljs-type">enum</span>, <span class="hljs-type">eom</span>, <span class="hljs-type">normal_forms</span>
 
 earth, moon = <span class="hljs-type">Body</span>("Earth"), <span class="hljs-type">Body</span>("Moon")
 N = <span class="hljs-number">8</span>
 
 model = <span class="hljs-type">eom</span>.<span class="hljs-type">CR3BP</span>(earth, moon)
 point = <span class="hljs-type">enum</span>.<span class="hljs-type">LibrationPoint</span>.<span class="hljs-property">L1</span>
+nf_type = <span class="hljs-type">enum</span>.<span class="hljs-type">NormalFormType</span>.<span class="hljs-property">center_manifold</span>
 
-options = <span class="hljs-type">normal_forms</span>.<span class="hljs-type">LibrationPointNormalFormOptions</span>()
-options.<span class="hljs-property">reduction</span> = <span class="hljs-type">enum</span>.<span class="hljs-type">Reduction</span>.<span class="hljs-property">center_manifold</span>
-nf = <span class="hljs-type">normal_forms</span>.<span class="hljs-type">LibrationPointNormalForm</span>(model, point, N, options)
+nf = <span class="hljs-type">normal_forms</span>.<span class="hljs-type">LibrationPointNormalForm</span>(model, point, nf_type, N)
 
-x_L, gamma = nf.<span class="hljs-title">get_libration_point_x</span>(), nf.<span class="hljs-title">get_gamma</span>()
-C = nf.<span class="hljs-title">get_linear_change</span>() @ nf.<span class="hljs-title">get_complexification_matrix</span>()
+x_L = nf.<span class="hljs-title">get_libration_point_x</span>()
+gamma = nf.<span class="hljs-title">get_minimum_distance_to_nearest_body</span>()
 eta = nf.<span class="hljs-title">get_eigenvalues</span>()
-H = nf.<span class="hljs-title">get_complex_hamiltonian</span>()
 
 <span class="hljs-keyword">for</span> d <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">3</span>, N + <span class="hljs-number">1</span>):
     smallest_divisor = nf.<span class="hljs-title">get_minimum_divisor</span>(d)
-    G_d = nf.<span class="hljs-title">get_generating_function</span>(d)
-    H_bar_d = nf.<span class="hljs-title">get_normal_form_term</span>(d)
 
-H_bar = nf.<span class="hljs-title">get_complex_normal_form</span>()
-<span class="hljs-type">Phi</span> = nf.<span class="hljs-title">get_complex_forward_map</span>()
-Phi_inverse = nf.<span class="hljs-title">get_complex_inverse_map</span>()</code></pre>
+H_bar = nf.<span class="hljs-title">get_real_normal_form</span>()
+H_cm = nf.<span class="hljs-title">get_center_manifold_hamiltonian</span>()
+
+state = nf.<span class="hljs-title">center_manifold_to_synodic</span>([<span class="hljs-number">0.1</span>, <span class="hljs-number">0.0</span>, <span class="hljs-number">0.0</span>, <span class="hljs-number">0.1</span>])
+x2, x3, y2, y3 = nf.<span class="hljs-title">synodic_to_center_manifold</span>(state)</code></pre>
     <div class="r-stack">
       <div></div>
       <div class="fragment" data-fragment-index="1"><p class="small" style="width: 880px">\((x, y, z, p_x, p_y, p_z)\)</p><div class="math" style="width: 880px; font-size: 30px">\[\vphantom{\dfrac{1-\mu}{\rho_1}\sum_{k_{q_1} \ne k_{p_1}}}H = \tfrac{1}{2}\|\vb p\|_2^2 + y\,p_x - x\,p_y - \dfrac{1-\mu}{\rho_1} - \dfrac{\mu}{\rho_2}\]</div><div class="r-stack"><div></div><div class="fragment" data-fragment-index="2"><p class="small" style="width: 880px">Invariant object: \(\mathcal{L}_1\) point</p></div></div><div class="r-stack"><div></div><div class="fragment" data-fragment-index="3"><p class="small" style="width: 880px">NF type: center manifold, which kills \(k_{q_1} \ne k_{p_1}\)</p></div></div></div>
@@ -1916,7 +1914,7 @@ Phi_inverse = nf.<span class="hljs-title">get_complex_inverse_map</span>()</code
   <span class="fragment" data-fragment-index="7" data-highlight="k2" data-tone="red"></span>
   <span class="fragment" data-fragment-index="9" data-highlight="k3" data-tone="red"></span>
   <span class="fragment" data-fragment-index="11" data-highlight="k4" data-tone="red"></span>
-  <aside class="notes">The constructor computes everything, each getter returns one step. Smallest divisor at every degree ≥ η1 ≈ 2.93. At L1 to L3 lengths are divided by γ, the distance to the nearer primary.</aside>
+  <aside class="notes">The constructor computes every step. Smallest divisor at every degree ≥ η1 ≈ 2.93. At L1 to L3 lengths are divided by γ, the distance to the nearer primary.</aside>
 </section>
 
 <section class="figure">
@@ -2195,7 +2193,7 @@ Phi_inverse = nf.<span class="hljs-title">get_complex_inverse_map</span>()</code
     <span class="fragment" data-part="out" data-fragment-index="15"></span>
   </div>
   <div class="nf-run">
-    <pre style="font-size: 14px"><code class="hljs nohighlight" data-noescape data-line-numbers="1,3,4,5|7|8,9,10,11|12|15-17|15-17|14,15-17|14,15-17|15-17|15-17|19,20,21|20|22|20|24,25|26,27" data-fragment-index="1"><span class="hljs-keyword">from</span> <span class="hljs-type">pydylancore</span> <span class="hljs-keyword">import</span> <span class="hljs-type">Body</span>, <span class="hljs-type">enum</span>, <span class="hljs-type">eom</span>, <span class="hljs-type">periodic_orbit</span>, <span class="hljs-type">normal_forms</span>
+    <pre style="font-size: 14px"><code class="hljs nohighlight" data-noescape data-line-numbers="1,3,4,5|7|8-11|12|17,19|17,19|14-17,20|14-17,20|17|17|21,22|17|17|21|24-28|26-28" data-fragment-index="1"><span class="hljs-keyword">from</span> <span class="hljs-type">pydylancore</span> <span class="hljs-keyword">import</span> <span class="hljs-type">Body</span>, <span class="hljs-type">enum</span>, <span class="hljs-type">eom</span>, <span class="hljs-type">normal_forms</span>, <span class="hljs-type">periodic_orbit</span>
 
 earth, moon, sun = <span class="hljs-type">Body</span>("Earth"), <span class="hljs-type">Body</span>("Moon"), <span class="hljs-type">Body</span>("Sun")
 sun.<span class="hljs-title">set_semi_major_axis</span>(<span class="hljs-number">388.81114302335106</span> * moon.<span class="hljs-property">semi_major_axis</span>)
@@ -2206,22 +2204,23 @@ point = <span class="hljs-type">enum</span>.<span class="hljs-type">LibrationPoi
 orbit = <span class="hljs-type">periodic_orbit</span>.<span class="hljs-type">BicircularPeriodicOrbit</span>(model, point)
 orbit.<span class="hljs-title">solve_for_orbit</span>()
 orbit.<span class="hljs-title">analyze_orbit_stability</span>(<span class="hljs-number">1e-12</span>)
-reduction = <span class="hljs-type">normal_forms</span>.<span class="hljs-type">Reduction</span>.<span class="hljs-property">phase_independent</span>
+nf_type = <span class="hljs-type">enum</span>.<span class="hljs-type">NormalFormType</span>.<span class="hljs-property">center_manifold</span>
 
-floquet = <span class="hljs-type">periodic_orbit</span>.<span class="hljs-type">FloquetDecomposition</span>(orbit, frequencies, M)
-expansion = <span class="hljs-type">normal_forms</span>.<span class="hljs-type">PeriodicOrbitHamiltonianExpansion</span>(
-    floquet, model, N
-)
+options = <span class="hljs-type">normal_forms</span>.<span class="hljs-type">PeriodicOrbitNormalFormOptions</span>()
+options.<span class="hljs-property">number_of_mesh_points</span> = M
+options.<span class="hljs-property">approximate_center_frequencies</span> = frequencies
+nf = <span class="hljs-type">normal_forms</span>.<span class="hljs-type">PeriodicOrbitNormalForm</span>(orbit, nf_type, N, options)
 
-nf = <span class="hljs-type">normal_forms</span>.<span class="hljs-type">PeriodicOrbitNormalForm</span>(expansion, reduction, N)
-<span class="hljs-keyword">for</span> step, G_d <span class="hljs-keyword">in</span> <span class="hljs-built_in">zip</span>(nf.<span class="hljs-title">get_diagnostics</span>(), nf.<span class="hljs-title">get_generating_functions</span>()):
-    smallest_divisor = step.<span class="hljs-property">smallest_significant_divisor</span>
-    H_bar_d = nf.<span class="hljs-title">get_normal_form</span>().<span class="hljs-title">homogeneous_component</span>(step.<span class="hljs-property">degree</span>)
+gamma = nf.<span class="hljs-title">get_minimum_distance_to_nearest_body</span>()
+eta = nf.<span class="hljs-title">get_eigenvalues</span>()
+<span class="hljs-keyword">for</span> d <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">3</span>, N + <span class="hljs-number">1</span>):
+    smallest_divisor = nf.<span class="hljs-title">get_minimum_divisor</span>(d)
 
-H_bar = nf.<span class="hljs-title">get_normal_form</span>()
-chart = <span class="hljs-type">normal_forms</span>.<span class="hljs-type">CenterManifoldChart</span>(floquet, expansion, nf, N)
-<span class="hljs-type">Phi</span> = chart.<span class="hljs-property">normal_form_to_diagonal</span>
-Phi_inverse = chart.<span class="hljs-property">diagonal_to_normal_form</span></code></pre>
+H_bar = nf.<span class="hljs-title">get_complex_normal_form</span>()
+H_cm = nf.<span class="hljs-title">get_center_manifold_hamiltonian</span>()
+theta = nf.<span class="hljs-title">evaluate_phase</span>(time=<span class="hljs-number">0.0</span>)
+state = nf.<span class="hljs-title">center_manifold_to_synodic</span>([<span class="hljs-number">0.1</span>, <span class="hljs-number">0.0</span>, <span class="hljs-number">0.0</span>, <span class="hljs-number">0.1</span>], theta)
+x2, x3, y2, y3 = nf.<span class="hljs-title">synodic_to_center_manifold</span>(state, theta)</code></pre>
     <div class="r-stack">
       <div></div>
       <div class="fragment" data-fragment-index="1"><p class="small" style="width: 880px">\((x, y, z, p_x, p_y, p_z;\ \theta, I_\theta), \ \theta = \nu t, \ \nu = \omega_S\)</p><div class="math" style="width: 880px; font-size: 30px">\[\vphantom{\dfrac{1-\mu}{\rho_1}\sum_{\substack{k_\theta \ne 0 \text{ or}\\ k_{q_1} \ne k_{p_1}}}}H = \nu I_\theta + H_{\text{CR3BP}} - \dfrac{m_S}{\rho_S} + \dfrac{m_S}{a_S^2} (y \sin\theta - x \cos\theta)\]</div><div class="r-stack"><div></div><div class="fragment" data-fragment-index="2"><p class="small" style="width: 880px">Invariant object: the orbit \(\vb\gamma(\theta)\) that replaces \(\mathcal{L}_1\)</p></div></div><div class="r-stack"><div></div><div class="fragment" data-fragment-index="3"><p class="small" style="width: 880px">NF type: center manifold, which kills \(k_\theta \ne 0\) or \(k_{q_1} \ne k_{p_1}\)</p></div></div></div>
@@ -2327,7 +2326,7 @@ Phi_inverse = chart.<span class="hljs-property">diagonal_to_normal_form</span></
     <img class="for-dark" src="figures/bicircular-l1-convergence-dark.png" data-pdf="figures/bicircular-l1-convergence.pdf" alt="Radius of convergence of the reduction about the L1 substitute against the degree">
     <img class="for-light" src="figures/bicircular-l1-convergence-light.png" data-pdf="figures/bicircular-l1-convergence.pdf" alt="Radius of convergence of the reduction about the L1 substitute against the degree">
   </div>
-  <aside class="notes">Center manifold, phase-dependent: radius near 1 to degree 16. Center manifold: drops after 12.</aside>
+  <aside class="notes">Center manifold, phase-dependent: radius near 1 to degree 16. Center manifold: drops after 12. γ as in Jorba et al. 2020, from the mean position of the orbit, 0.6 % above the γ of the code.</aside>
 </section>
 
 <section class="wide">
@@ -2358,7 +2357,7 @@ Phi_inverse = chart.<span class="hljs-property">diagonal_to_normal_form</span></
   <h2>Normal form at an \(\mathcal{L}_{1}\) Lyapunov orbit</h2>
   <div class="tikz" data-figure="nf-flow-po" style="width: 1680px; height: 440px"></div>
   <div class="nf-run">
-    <pre style="font-size: 14px"><code class="hljs nohighlight" data-noescape><span class="hljs-keyword">from</span> <span class="hljs-type">pydylancore</span> <span class="hljs-keyword">import</span> <span class="hljs-type">Body</span>, <span class="hljs-type">enum</span>, <span class="hljs-type">eom</span>, <span class="hljs-type">periodic_orbit</span>, <span class="hljs-type">normal_forms</span>
+    <pre style="font-size: 14px"><code class="hljs nohighlight" data-noescape><span class="hljs-keyword">from</span> <span class="hljs-type">pydylancore</span> <span class="hljs-keyword">import</span> <span class="hljs-type">Body</span>, <span class="hljs-type">enum</span>, <span class="hljs-type">eom</span>, <span class="hljs-type">normal_forms</span>, <span class="hljs-type">periodic_orbit</span>
 
 earth, moon = <span class="hljs-type">Body</span>("Earth"), <span class="hljs-type">Body</span>("Moon")
 N, M, frequencies = <span class="hljs-number">6</span>, <span class="hljs-number">64</span>, [<span class="hljs-number">2.2688556333179477</span>]
@@ -2369,24 +2368,25 @@ _, energy_L1 = model.<span class="hljs-title">find_equilibrium_point</span>(poin
 orbit = <span class="hljs-type">periodic_orbit</span>.<span class="hljs-type">Lyapunov</span>(model, point, energy_L1 + <span class="hljs-number">0.003</span>)
 orbit.<span class="hljs-title">solve_for_orbit</span>()
 orbit.<span class="hljs-title">analyze_orbit_stability</span>(<span class="hljs-number">1e-12</span>)
-reduction = <span class="hljs-type">normal_forms</span>.<span class="hljs-type">AutonomousOrbitNormalForm</span>.<span class="hljs-type">Reduction</span>.<span class="hljs-property">center_manifold</span>
-phase_pair = <span class="hljs-type">normal_forms</span>.<span class="hljs-type">AdaptedOrbitCoordinates</span>.<span class="hljs-type">PhasePair</span>.<span class="hljs-property">y</span>
+nf_type = <span class="hljs-type">enum</span>.<span class="hljs-type">NormalFormType</span>.<span class="hljs-property">center_manifold_phase_dependent</span>
 
-nf = <span class="hljs-type">normal_forms</span>.<span class="hljs-type">AutonomousOrbitNormalForm</span>(
-    orbit, N, M, reduction, phase_pair, frequencies
-)
-E, omega_H = nf.<span class="hljs-title">get_energy</span>(), nf.<span class="hljs-title">get_orbit_frequency</span>()
-eta = nf.<span class="hljs-title">get_normal_eigenvalues</span>()
-G_2a, G_2b, *G = nf.<span class="hljs-title">get_generating_functions</span>()
-<span class="hljs-keyword">for</span> step, G_d <span class="hljs-keyword">in</span> <span class="hljs-built_in">zip</span>(nf.<span class="hljs-title">get_diagnostics</span>()[<span class="hljs-number">2</span>:], G):
-    smallest_divisor = step.<span class="hljs-property">smallest_significant_divisor</span>
-    H_bar_d = nf.<span class="hljs-title">get_normal_form</span>().<span class="hljs-title">homogeneous_component</span>(step.<span class="hljs-property">degree</span>)
+options = <span class="hljs-type">normal_forms</span>.<span class="hljs-type">PeriodicOrbitNormalFormOptions</span>()
+options.<span class="hljs-property">number_of_mesh_points</span> = M
+options.<span class="hljs-property">approximate_center_frequencies</span> = frequencies
+nf = <span class="hljs-type">normal_forms</span>.<span class="hljs-type">PeriodicOrbitNormalForm</span>(orbit, nf_type, N, options)
 
-H_bar_2_to_N = nf.<span class="hljs-title">get_normal_form</span>()
-chart = <span class="hljs-type">normal_forms</span>.<span class="hljs-type">PeriodicOrbitChart</span>(nf)</code></pre>
+eta = nf.<span class="hljs-title">get_eigenvalues</span>()
+<span class="hljs-keyword">for</span> d <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">3</span>, N + <span class="hljs-number">1</span>):
+    smallest_divisor = nf.<span class="hljs-title">get_minimum_divisor</span>(d)
+
+H_bar = nf.<span class="hljs-title">get_complex_normal_form</span>()
+H_cm = nf.<span class="hljs-title">get_phase_dependent_center_manifold_hamiltonian</span>()
+
+state = nf.<span class="hljs-title">center_manifold_to_synodic</span>([<span class="hljs-number">0.01</span>, <span class="hljs-number">0.0</span>], <span class="hljs-number">0.0</span>)
+x2, y2 = nf.<span class="hljs-title">synodic_to_center_manifold</span>(state)</code></pre>
     <div><p class="small" style="width: 880px">\((\bar\theta, \bar q_1, \bar q_2, \bar I_\theta, \bar p_1, \bar p_2)\)</p><div class="math" style="width: 880px; font-size: 30px">\[\vphantom{\dfrac{1-\mu}{\rho_1}\sum_{\substack{k_\theta \ne 0 \text{ or}\\ k_{q_1} \ne k_{p_1}}}}\bar H = \nu \bar I_\theta + H_2 + \bar H_3 + \dots + \bar H_N = \bar H(\bar\theta, \bar I_\theta, \bar q_1 \bar p_1, \bar q_2, \bar p_2)\]</div></div>
   </div>
-  <aside class="notes">Transverse: saddle coordinates (q1, p1), vertical center coordinates (q2, p2). Full form: same code with Reduction.full. The results that follow use the full form at N = 12, on the orbit at E_L1 + 0.005.</aside>
+  <aside class="notes">Transverse: saddle coordinates (q1, p1), vertical center coordinates (q2, p2). Full form: same code with NormalFormType.full. The results that follow use the full form at N = 12, on the orbit at E_L1 + 0.005.</aside>
 </section>
 
 <section class="wide">
@@ -2555,7 +2555,7 @@ chart = <span class="hljs-type">normal_forms</span>.<span class="hljs-type">Peri
     <span class="fragment" data-part="out" data-fragment-index="15"></span>
   </div>
   <div class="nf-run">
-    <pre style="font-size: 14px"><code class="hljs nohighlight" data-noescape data-line-numbers="1,3,4|6|7,8,9,10,11|12,13|15-17,18|15-17,18|15-17,19,20|15-17,19,20|15-17|15-17|21,22|21|23|21|25,26|26" data-fragment-index="1"><span class="hljs-keyword">from</span> <span class="hljs-type">pydylancore</span> <span class="hljs-keyword">import</span> <span class="hljs-type">Body</span>, <span class="hljs-type">enum</span>, <span class="hljs-type">eom</span>, <span class="hljs-type">periodic_orbit</span>, <span class="hljs-type">normal_forms</span>
+    <pre style="font-size: 14px"><code class="hljs nohighlight" data-noescape data-line-numbers="1,3,4|6|7-11|12|17|17|14-17,19|14-17,19|17|17|20,21|17|17|20|23,24,26,27|26,27" data-fragment-index="1"><span class="hljs-keyword">from</span> <span class="hljs-type">pydylancore</span> <span class="hljs-keyword">import</span> <span class="hljs-type">Body</span>, <span class="hljs-type">enum</span>, <span class="hljs-type">eom</span>, <span class="hljs-type">normal_forms</span>, <span class="hljs-type">periodic_orbit</span>
 
 earth, moon = <span class="hljs-type">Body</span>("Earth"), <span class="hljs-type">Body</span>("Moon")
 N, M, frequencies = <span class="hljs-number">6</span>, <span class="hljs-number">64</span>, [<span class="hljs-number">2.2688556333179477</span>]
@@ -2566,21 +2566,22 @@ _, energy_L1 = model.<span class="hljs-title">find_equilibrium_point</span>(poin
 orbit = <span class="hljs-type">periodic_orbit</span>.<span class="hljs-type">Lyapunov</span>(model, point, energy_L1 + <span class="hljs-number">0.003</span>)
 orbit.<span class="hljs-title">solve_for_orbit</span>()
 orbit.<span class="hljs-title">analyze_orbit_stability</span>(<span class="hljs-number">1e-12</span>)
-reduction = <span class="hljs-type">normal_forms</span>.<span class="hljs-type">AutonomousOrbitNormalForm</span>.<span class="hljs-type">Reduction</span>.<span class="hljs-property">center_manifold</span>
-phase_pair = <span class="hljs-type">normal_forms</span>.<span class="hljs-type">AdaptedOrbitCoordinates</span>.<span class="hljs-type">PhasePair</span>.<span class="hljs-property">y</span>
+nf_type = <span class="hljs-type">enum</span>.<span class="hljs-type">NormalFormType</span>.<span class="hljs-property">center_manifold_phase_dependent</span>
 
-nf = <span class="hljs-type">normal_forms</span>.<span class="hljs-type">AutonomousOrbitNormalForm</span>(
-    orbit, N, M, reduction, phase_pair, frequencies
-)
-E, omega_H = nf.<span class="hljs-title">get_energy</span>(), nf.<span class="hljs-title">get_orbit_frequency</span>()
-eta = nf.<span class="hljs-title">get_normal_eigenvalues</span>()
-G_2a, G_2b, *G = nf.<span class="hljs-title">get_generating_functions</span>()
-<span class="hljs-keyword">for</span> step, G_d <span class="hljs-keyword">in</span> <span class="hljs-built_in">zip</span>(nf.<span class="hljs-title">get_diagnostics</span>()[<span class="hljs-number">2</span>:], G):
-    smallest_divisor = step.<span class="hljs-property">smallest_significant_divisor</span>
-    H_bar_d = nf.<span class="hljs-title">get_normal_form</span>().<span class="hljs-title">homogeneous_component</span>(step.<span class="hljs-property">degree</span>)
+options = <span class="hljs-type">normal_forms</span>.<span class="hljs-type">PeriodicOrbitNormalFormOptions</span>()
+options.<span class="hljs-property">number_of_mesh_points</span> = M
+options.<span class="hljs-property">approximate_center_frequencies</span> = frequencies
+nf = <span class="hljs-type">normal_forms</span>.<span class="hljs-type">PeriodicOrbitNormalForm</span>(orbit, nf_type, N, options)
 
-H_bar_2_to_N = nf.<span class="hljs-title">get_normal_form</span>()
-chart = <span class="hljs-type">normal_forms</span>.<span class="hljs-type">PeriodicOrbitChart</span>(nf)</code></pre>
+eta = nf.<span class="hljs-title">get_eigenvalues</span>()
+<span class="hljs-keyword">for</span> d <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">3</span>, N + <span class="hljs-number">1</span>):
+    smallest_divisor = nf.<span class="hljs-title">get_minimum_divisor</span>(d)
+
+H_bar = nf.<span class="hljs-title">get_complex_normal_form</span>()
+H_cm = nf.<span class="hljs-title">get_phase_dependent_center_manifold_hamiltonian</span>()
+
+state = nf.<span class="hljs-title">center_manifold_to_synodic</span>([<span class="hljs-number">0.01</span>, <span class="hljs-number">0.0</span>], <span class="hljs-number">0.0</span>)
+x2, y2 = nf.<span class="hljs-title">synodic_to_center_manifold</span>(state)</code></pre>
     <div class="r-stack">
       <div></div>
       <div class="fragment" data-fragment-index="1"><p class="small" style="width: 880px">\((x, y, z, p_x, p_y, p_z)\)</p><div class="math" style="width: 880px; font-size: 30px">\[\vphantom{\dfrac{1-\mu}{\rho_1}\sum_{\substack{k_\theta \ne 0 \text{ or}\\ k_{q_1} \ne k_{p_1}}}}H = \tfrac{1}{2}\|\vb p\|_2^2 + y\,p_x - x\,p_y - \dfrac{1-\mu}{\rho_1} - \dfrac{\mu}{\rho_2}\]</div><div class="r-stack"><div></div><div class="fragment" data-fragment-index="2"><p class="small" style="width: 880px">Invariant object: the \(\mathcal{L}_1\) Lyapunov orbit \(\vb\gamma(\theta)\), \(\theta = \nu t\)</p></div></div><div class="r-stack"><div></div><div class="fragment" data-fragment-index="3"><p class="small" style="width: 880px">NF type: center manifold, phase-dependent, which kills \(k_{q_1} \ne k_{p_1}\) at every \(k_\theta\)</p></div></div></div>

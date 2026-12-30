@@ -74,14 +74,15 @@
   };
   const local = (el) => {
     const t = el.transform?.baseVal?.consolidate?.();
-    return t ? ` matrix(${t.matrix.a}, ${t.matrix.b}, ${t.matrix.c}, ${t.matrix.d}, ${t.matrix.e}, ${t.matrix.f})` : '';
+    return t ? ` translate(${t.matrix.e}px, ${t.matrix.f}px) matrix(${t.matrix.a}, ${t.matrix.b}, ${t.matrix.c}, ${t.matrix.d}, 0, 0)` : '';
   };
 
   // the first and last keyframe of a transform with which el, laid out in the box at, is drawn over
   // the box over. a piece of a display is an SVG group, and its CSS transform is applied in the
   // coordinates of its parent group. these coordinates are mapped to the screen by the CTM of the
   // parent, scaled by the slide, from the corner of the SVG. the keyframes end with the transform
-  // attribute of the group, since the CSS transform takes its place
+  // attribute of the group, since the CSS transform takes its place. each offset is in a translate(),
+  // since an offset in a matrix() is multiplied by the page zoom in Safari
   function onto(el, at, over) {
     const area = (r) => r.width * r.height;
     let k = area(at) > 0 && area(over) > 0 ? Math.sqrt(area(over) / area(at)) : (over.width || over.height) / (at.width || at.height || 1);
@@ -96,7 +97,7 @@
       const [ox, oy] = [box.x + p.e * s, box.y + p.f * s];
       const vx = c0[0] - k * c1[0] + (k - 1) * ox, vy = c0[1] - k * c1[1] + (k - 1) * oy;
       const det = a * d - b * c;
-      return [`matrix(${k}, 0, 0, ${k}, ${(d * vx - c * vy) / det}, ${(-b * vx + a * vy) / det})${local(el)}`, `matrix(1, 0, 0, 1, 0, 0)${local(el)}`];
+      return [`translate(${(d * vx - c * vy) / det}px, ${(-b * vx + a * vy) / det}px) scale(${k})${local(el)}`, `translate(0px, 0px) scale(1)${local(el)}`];
     }
     return [`translate(${(c0[0] - c1[0]) / s}px, ${(c0[1] - c1[1]) / s}px) scale(${k})`, 'translate(0px, 0px) scale(1)'];
   }

@@ -14,7 +14,7 @@ import numpy as np
 
 from pendulum import DECK, write_script
 
-MASS_RATIO = 0.012150582
+MASS_RATIO = 0.01215058560962404
 X_RANGE, Y_RANGE = 4200, 3400
 SPACING = 700
 LONGEST_ARROW = 0.55 * SPACING

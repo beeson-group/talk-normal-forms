@@ -32,54 +32,54 @@
   \end{scope}
 
   \begin{scope}[part=s2]
-    \node[box=muted, minimum height=42pt, anchor=west] (n2) at ([xshift=11pt]n1.east) {Diagonalize \(H_2\) by a Floquet\\change and two Lie steps\\\(H_2 = h_{2, \vb 0, \vb 0, 0}\, I^2 + \sum_{i=1}^{2} \textcolor{violet}{\eta_i}\, q_i p_i\)};
+    \node[box=muted, minimum height=42pt, anchor=west] (n2) at ([xshift=11pt]n1.east) {Diagonalize \(H_2\) by a Floquet\\change and two Lie steps\\\(H_2 = h_{2, \vb 0, \vb 0, 0}\, I_\theta^2 + \sum_{i=1}^{2} \textcolor{violet}{\eta_i}\, q_i p_i\)};
     \draw[flow] (n1.east) -- (n2.west);
   \end{scope}
 
   \begin{scope}[part=s3]
-    \node[box=violet, minimum height=42pt, anchor=west] (n3) at ([xshift=11pt]n2.east) {Expand \(H\) to order \(N\)\\\(H = \textcolor{violet}{\omega_H} I + \sum_{d=2}^{N} H_d\)};
+    \node[box=violet, minimum height=42pt, anchor=west] (n3) at ([xshift=11pt]n2.east) {Expand \(H\) to order \(N\)\\\(H = \textcolor{violet}{\nu} I_\theta + \sum_{d=2}^{N} H_d\)};
     \draw[flow] (n2.east) -- (n3.west);
   \end{scope}
 
   \begin{scope}[part=s4]
     \coordinate (L) at ([xshift=9pt]n3.east);
     \coordinate (E) at ([xshift=4.5pt]n3.east);
-    \coordinate (Lr) at ([xshift=216pt]L);
-    \filldraw[lane=accent] ([yshift=54pt]L) rectangle ([xshift=222pt, yshift=-114pt]L);
-    \node[lanetitle=accent] at ([xshift=90pt, yshift=51pt]L) {For \(d = 3, \dots, N\)};
-    \node[box=accent, minimum width=170pt] (n4) at ([xshift=89pt, yshift=22pt]L) {Divisors: \(\langle \vb k_p - \vb k_q, \textcolor{violet}{\vb\eta} \rangle - \mathrm{j} \ell \textcolor{violet}{\omega_H}\)};
+    \coordinate (Lr) at ([xshift=224pt]L);
+    \filldraw[lane=accent] ([yshift=54pt]L) rectangle ([xshift=230pt, yshift=-117pt]L);
+    \node[lanetitle=accent] at ([xshift=97pt, yshift=51pt]L) {For \(d = 3, \dots, N\)};
+    \node[box=accent, minimum width=181pt] (n4) at ([xshift=95.5pt, yshift=22pt]L) {Divisors: \(\langle \vb k_p - \vb k_q, \textcolor{violet}{\vb\eta} \rangle - \mathrm{j} k_\theta \textcolor{violet}{\nu}\)};
     \draw[flow] (n3.east) -- (E) |- (n4.west);
   \end{scope}
 
   \begin{scope}[part=s5]
-    \node[box=accent, minimum width=170pt, anchor=north] (n5) at ([yshift=-10pt]n4.south) {Generating function \(\textcolor{accent}{G_d}\)\\(\textcolor{red}{killed} terms):\\[2pt]
-      \(\textcolor{accent}{G_d} = \sum\limits_{\textcolor{red}{\text{killed}}} \dfrac{-\textcolor{red}{h_{m, \vb k_q, \vb k_p, \ell}}\, I^m \vb q^{\vb k_q} \vb p^{\vb k_p} e^{\mathrm{j} \ell \theta}}{\langle \vb k_p - \vb k_q, \textcolor{violet}{\vb\eta} \rangle - \mathrm{j} \ell \textcolor{violet}{\omega_H}}\)};
+    \node[box=accent, inner ysep=4.5pt, minimum width=181pt, anchor=north] (n5) at ([yshift=-10pt]n4.south) {Generating function \(\textcolor{accent}{G_d}\)\\(\textcolor{red}{killed} terms):\\[2pt]
+      \(\textcolor{accent}{G_d} = \sum\limits_{\textcolor{red}{\text{killed}}} \dfrac{-\textcolor{red}{h_{k_I, \vb k_q, \vb k_p, k_\theta}}\, I_\theta^{k_I} \vb q^{\vb k_q} \vb p^{\vb k_p} e^{\mathrm{j} k_\theta \theta}}{\langle \vb k_p - \vb k_q, \textcolor{violet}{\vb\eta} \rangle - \mathrm{j} k_\theta \textcolor{violet}{\nu}}\)};
     \draw[flow] (n4.south) -- (n5.north);
   \end{scope}
 
   \begin{scope}[part=s6]
-    \node[box=accent, minimum width=170pt, anchor=north] (n6) at ([yshift=-10pt]n5.south) {Lie series (kept terms \(\textcolor{blue}{\bar H_d}\)):\\[2pt]
-      \(\hat H = H + \{H, \textcolor{accent}{G_d}\}\)\\\(\quad + \tfrac{1}{2!}\{\{H, \textcolor{accent}{G_d}\}, \textcolor{accent}{G_d}\} + \dots\)};
+    \node[box=accent, minimum width=181pt, anchor=north] (n6) at ([yshift=-10pt]n5.south) {Lie series (kept terms \(\textcolor{blue}{\bar H_d}\)):\\[2pt]
+      \(H \gets H + \{H, \textcolor{accent}{G_d}\}\)\\\(\quad + \tfrac{1}{2!}\{\{H, \textcolor{accent}{G_d}\}, \textcolor{accent}{G_d}\} + \dots\)};
     \draw[flow] (n5.south) -- (n6.north);
   \end{scope}
 
   \begin{scope}[part=loop]
     \draw[flow] (n6.east) -- (Lr |- n6.east) |- (n4.east);
-    \node[label, anchor=east] at ([xshift=-3pt]Lr |- n5.east) {\(H \gets \hat H\)};
+    \node[label, anchor=east] at ([xshift=-3pt]Lr |- n5.east) {next \(d\)};
   \end{scope}
 
   \begin{scope}[part=s7]
-    \coordinate (A) at ([xshift=233pt, yshift=-34pt]L);
+    \coordinate (A) at ([xshift=241pt, yshift=-34pt]L);
     \filldraw[draw=blue, fill=blue!5!bg, line width=0.5556pt, rounded corners=4pt] ([yshift=44pt]A) rectangle ([xshift=150pt, yshift=-44pt]A);
     \node[label, anchor=north] at ([xshift=75pt, yshift=42pt]A) {Assemble};
-    \node[box=blue, minimum width=138pt, minimum height=22pt, anchor=north] (n7a) at ([xshift=75pt, yshift=26pt]A) {\(\textcolor{blue}{\bar H} = \textcolor{violet}{\omega_H} I + H_2 + \sum_{d=3}^{N} \textcolor{blue}{\bar H_d}\)};
-    \node[box=blue, minimum width=138pt, minimum height=34pt, anchor=north] (n7b) at ([yshift=-8pt]n7a.south) {\(\Phi = \varphi_{\textcolor{accent}{G_2^{(1)}}} \circ \varphi_{\textcolor{accent}{G_2^{(2)}}}\)\\\({} \circ \varphi_{\textcolor{accent}{G_3}} \circ \dots \circ \varphi_{\textcolor{accent}{G_N}}\)};
-    \draw[flow] ([xshift=222pt, yshift=-34pt]L) -- (A);
+    \node[box=blue, minimum width=138pt, minimum height=22pt, anchor=north] (n7a) at ([xshift=75pt, yshift=26pt]A) {\(\textcolor{blue}{\bar H} = \textcolor{violet}{\nu} \bar I_\theta + H_2 + \sum_{d=3}^{N} \textcolor{blue}{\bar H_d}\)};
+    \node[box=blue, minimum width=138pt, minimum height=34pt, anchor=north] (n7b) at ([yshift=-8pt]n7a.south) {\(\vb\phi = \vb\phi_{\textcolor{accent}{G_2^{(1)}}} \circ \vb\phi_{\textcolor{accent}{G_2^{(2)}}}\)\\\({} \circ \vb\phi_{\textcolor{accent}{G_3}} \circ \dots \circ \vb\phi_{\textcolor{accent}{G_N}}\)};
+    \draw[flow] ([xshift=230pt, yshift=-34pt]L) -- (A);
   \end{scope}
 
   \begin{scope}[part=out]
     \node[label, align=left, anchor=west] (o1) at ([xshift=20pt]n7a.east) {Normal\\form \(\textcolor{blue}{\bar H}\)};
-    \node[label, align=left, anchor=west] (o2) at ([xshift=20pt]n7b.east) {Coordinate\\change \(\Phi, \Phi^{-1}\)};
+    \node[label, align=left, anchor=west] (o2) at ([xshift=20pt]n7b.east) {Coordinate\\change \(\vb\phi, \vb\phi^{-1}\)};
     \draw[flow] (n7a.east) -- (o1.west);
     \draw[flow] (n7b.east) -- (o2.west);
   \end{scope}

@@ -59,13 +59,13 @@
 
   \begin{scope}[part=s6]
     \node[box=accent, minimum width=150pt, anchor=north] (n6) at ([yshift=-10pt]n5.south) {Lie series (kept terms \(\textcolor{blue}{\bar H_d}\)):\\[2pt]
-      \(\hat H = H + \{H, \textcolor{accent}{G_d}\}\)\\\(\quad + \tfrac{1}{2!}\{\{H, \textcolor{accent}{G_d}\}, \textcolor{accent}{G_d}\} + \dots\)};
+      \(H \gets H + \{H, \textcolor{accent}{G_d}\}\)\\\(\quad + \tfrac{1}{2!}\{\{H, \textcolor{accent}{G_d}\}, \textcolor{accent}{G_d}\} + \dots\)};
     \draw[flow] (n5.south) -- (n6.north);
   \end{scope}
 
   \begin{scope}[part=loop]
     \draw[flow] (n6.east) -- (Lr |- n6.east) |- (n4.east);
-    \node[label, anchor=east] at ([xshift=-3pt]Lr |- n5.east) {\(H \gets \hat H\)};
+    \node[label, anchor=east] at ([xshift=-3pt]Lr |- n5.east) {next \(d\)};
   \end{scope}
 
   \begin{scope}[part=s7]
@@ -73,13 +73,13 @@
     \filldraw[draw=blue, fill=blue!5!bg, line width=0.5556pt, rounded corners=4pt] ([yshift=38pt]A) rectangle ([xshift=112pt, yshift=-38pt]A);
     \node[label, anchor=north] at ([xshift=56pt, yshift=36pt]A) {Assemble};
     \node[box=blue, minimum width=100pt, minimum height=22pt, anchor=north] (n7a) at ([xshift=56pt, yshift=20pt]A) {\(\textcolor{blue}{\bar H} = H_2 + \sum_{d=3}^{N} \textcolor{blue}{\bar H_d}\)};
-    \node[box=blue, minimum width=100pt, minimum height=22pt, anchor=north] (n7b) at ([yshift=-8pt]n7a.south) {\(\Phi = \varphi_{\textcolor{accent}{G_3}} \circ \dots \circ \varphi_{\textcolor{accent}{G_N}}\)};
+    \node[box=blue, minimum width=100pt, minimum height=22pt, anchor=north] (n7b) at ([yshift=-8pt]n7a.south) {\(\vb\phi = \vb\phi_{\textcolor{accent}{G_3}} \circ \dots \circ \vb\phi_{\textcolor{accent}{G_N}}\)};
     \draw[flow] ([xshift=202pt, yshift=-34pt]L) -- (A);
   \end{scope}
 
   \begin{scope}[part=out]
     \node[label, align=left, anchor=west] (o1) at ([xshift=20pt]n7a.east) {Normal\\form \(\textcolor{blue}{\bar H}\)};
-    \node[label, align=left, anchor=west] (o2) at ([xshift=20pt]n7b.east) {Coordinate\\change \(\Phi, \Phi^{-1}\)};
+    \node[label, align=left, anchor=west] (o2) at ([xshift=20pt]n7b.east) {Coordinate\\change \(\vb\phi, \vb\phi^{-1}\)};
     \draw[flow] (n7a.east) -- (o1.west);
     \draw[flow] (n7b.east) -- (o2.west);
   \end{scope}

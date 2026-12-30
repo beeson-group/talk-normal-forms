@@ -73,13 +73,13 @@
     \filldraw[draw=blue, fill=blue!5!bg, line width=0.5556pt, rounded corners=4pt] ([yshift=38pt]A) rectangle ([xshift=112pt, yshift=-38pt]A);
     \node[label, anchor=north] at ([xshift=56pt, yshift=36pt]A) {Assemble};
     \node[box=blue, minimum width=100pt, minimum height=22pt, anchor=north] (n7a) at ([xshift=56pt, yshift=20pt]A) {\(\textcolor{blue}{\bar H} = H_2 + \sum_{d=3}^{N} \textcolor{blue}{\bar H_d}\)};
-    \node[box=blue, minimum width=100pt, minimum height=22pt, anchor=north] (n7b) at ([yshift=-8pt]n7a.south) {\(\phi = \phi_{\textcolor{accent}{G_3}} \circ \dots \circ \phi_{\textcolor{accent}{G_N}}\)};
+    \node[box=blue, minimum width=100pt, minimum height=22pt, anchor=north] (n7b) at ([yshift=-8pt]n7a.south) {\(\vb\phi = \vb\phi_{\textcolor{accent}{G_3}} \circ \dots \circ \vb\phi_{\textcolor{accent}{G_N}}\)};
     \draw[flow] ([xshift=202pt, yshift=-34pt]L) -- (A);
   \end{scope}
 
   \begin{scope}[part=out]
     \node[label, align=left, anchor=west] (o1) at ([xshift=20pt]n7a.east) {Normal\\form \(\textcolor{blue}{\bar H}\)};
-    \node[label, align=left, anchor=west] (o2) at ([xshift=20pt]n7b.east) {Coordinate\\change \(\phi, \phi^{-1}\)};
+    \node[label, align=left, anchor=west] (o2) at ([xshift=20pt]n7b.east) {Coordinate\\change \(\vb\phi, \vb\phi^{-1}\)};
     \draw[flow] (n7a.east) -- (o1.west);
     \draw[flow] (n7b.east) -- (o2.west);
   \end{scope}
